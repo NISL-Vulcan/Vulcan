@@ -1,0 +1,71 @@
+DEVICE: cpu
+SAVE_DIR: output/dckm_demo
+
+MODEL:
+  NAME: DCKM
+  BACKBONE: ''
+  PARAMS:
+    input_feature_dim: 50
+    opcode_vocab_size: 256
+    assembly_vocab_size: 256
+    embedding_dim: 100
+    hidden_size: 128
+    num_random_features: 256
+    gamma_init: 0.5
+    train_gamma: false
+    dropout: 0.1
+    label_size: 2
+
+DATASET:
+  NAME: DCKMBinary
+  ROOT: ../3rd/DCKM/datasets
+  dataloader: normal
+  PARAMS:
+    args:
+      dataset_name: 6_projects
+      data_size: full_dataset
+      max_length: 300
+      random_seed: 6789
+      make_it_imbalanced: false
+      imbalanced_ratio: 0.02
+  PREPROCESS:
+    ENABLE: false
+    COMPOSE: []
+
+TRAIN:
+  BATCH_SIZE: 8
+  EPOCHS: 3
+  EVAL_INTERVAL: 1
+  AMP: false
+  DDP: false
+
+EVAL:
+  MODEL_PATH: ''
+  MSF:
+    ENABLE: false
+
+LOSS:
+  NAME: CrossEntropy
+
+OPTIMIZER:
+  NAME: adam
+  LR: 0.0005
+  WEIGHT_DECAY: 0.01
+
+SCHEDULER:
+  NAME: steplr
+  POWER: 0.9
+  WARMUP: 0
+  WARMUP_RATIO: 0.1
+  STEP_SIZE: 2
+  GAMMA: 0.8
+
+EXPLAIN:
+  METHOD: CocaDualView
+  ENABLE: false
+  SCORE_MODE: model
+  THRESHOLD: 0.5
+  TOPK: 5
+  MAX_UNITS: 128
+  CKPT_PATH: ''
+  OUTPUT_PATH: ''

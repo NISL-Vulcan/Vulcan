@@ -1,0 +1,65 @@
+DATASET:
+  NAME: LineVul
+  PARAMS:
+    args:
+      block_size: 400
+      eval_data_file: data/datasets/bigvul/val.csv
+      neg_source: all
+      ppns: 1.0
+      seed: 3407
+      test_data_file: data/datasets/bigvul/test.csv
+      train_data_file: data/datasets/bigvul/train.csv
+      training_percent: 1.0
+      use_word_level_tokenizer: false
+    tokenizer: roberta
+  PREPROCESS:
+    COMPOSE: []
+    ENABLE: false
+  ROOT: ''
+DETERMINISTIC: true
+DEVICE: cuda
+EVAL:
+  INPUT_SIZE: 128
+  MODEL_PATH: ''
+  MSF:
+    ENABLE: false
+LOSS:
+  CLS_WEIGHTS: false
+  NAME: WeightedCrossEntropy
+MODEL:
+  BACKBONE: ''
+  NAME: LineVul
+  PARAMS:
+    args:
+      block_size: 400
+      cache_dir: ''
+      config_name: ''
+      do_lower_case: false
+      model_name_or_path: microsoft/graphcodebert-base
+      num_classes: 2
+      use_word_level_tokenizer: false
+    config: ''
+    encoder: ''
+    tokenizer: roberta
+OPTIMIZER:
+  LR: 2.0e-05
+  NAME: adamw
+  WEIGHT_DECAY: 0.01
+SAVE_DIR: output/b3_linevul_ckpt
+SCHEDULER:
+  GAMMA: 0.8
+  NAME: warmuppolylr
+  POWER: 0.9
+  STEP_SIZE: 2
+  WARMUP: 1
+  WARMUP_RATIO: 0.1
+SEED: 3407
+TRAIN:
+  AMP: true
+  BATCH_SIZE: 96
+  DDP: false
+  EPOCHS: 8
+  EVAL_INTERVAL: 1
+  INPUT_SIZE: 128
+  NUM_WORKERS: 16
+  SAVE_CKPT: true

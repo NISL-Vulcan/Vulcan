@@ -1,0 +1,43 @@
+# Published F1 baselines for reproduction fidelity.
+# delta = TOST equivalence margin, pre-registered BEFORE looking at our numbers.
+#
+# -- ANCHOR REVISION 2026-07-07 (audit trail) --
+# The originally registered Devign anchor 0.651 ("VulnAgent-X", arXiv:2603.13384v1
+# Table 1, CodeBERT fine-tuned) is WITHDRAWN: v1's own threats-to-validity states
+# "illustrative numbers are placeholders (not empirical claims)", and the v3
+# revision (retitled VulnAgent-R2) drops the CodeBERT row entirely. Replaced by
+# peer-reviewed anchors derived from Croft et al., ICSE 2023 ("Data Quality for
+# Software Vulnerability Datasets", bib key croft2023data), who evaluated the SAME
+# model (LineVul) on the SAME original datasets (5 runs, random 80:10:10) and
+# report precision/recall; F1 derived as 2PR/(P+R).
+# The old "0.272 independent de-leaked re-evaluation" entry could not be traced to
+# a citable source and MUST NOT be cited; kept below, commented out.
+# delta stays 0.05 as originally registered.
+
+bigvul_linevul:
+  published_f1: 0.91          # Fu & Tantithamthavorn 2022 (MSR), original Big-Vul
+  delta: 0.05
+  source: "LineVul MSR'22 original, DOI 10.1145/3524842.3528452"
+
+bigvul_linevul_croft_derived:
+  published_f1: 0.8354        # Croft ICSE'23 Table V, Big-Vul with-duplication P=0.920/R=0.765
+  delta: 0.05
+  source: "Croft et al. ICSE'23 (croft2023data), derived F1=2PR/(P+R)"
+
+# bigvul_linevul_deleaked_lit:   # WITHDRAWN 2026-07-07: source untraceable, do not cite
+#   published_f1: 0.272
+#   delta: 0.05
+
+devign_linevul_croft_consistency:
+  published_f1: 0.5957        # Croft ICSE'23 Table VI, Devign original P=0.625/R=0.569
+  delta: 0.05
+  source: "Croft et al. ICSE'23 (croft2023data), derived F1; closest-matching setup"
+
+devign_linevul_croft_uniqueness:
+  published_f1: 0.5253        # Croft ICSE'23 Table V, Devign with-duplication P=0.680/R=0.428
+  delta: 0.05
+  source: "Croft et al. ICSE'23 (croft2023data), derived F1"
+
+# devign_linevul:                # WITHDRAWN 2026-07-07: v1 placeholder disclaimer, see header
+#   published_f1: 0.651
+#   delta: 0.05

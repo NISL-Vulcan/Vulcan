@@ -1,0 +1,70 @@
+# Common LineVul protocol (GraphCodeBERT): batch 32, 5 epochs, bf16. Identical for every
+# dataset, ratio and seed; the queue fills DEVICE, SAVE_DIR, SEED, data files and per-job
+# DATASET args. The epoch is selected on validation macro-F1 and the test split is scored
+# with that epoch's weights.
+DEVICE: cuda
+SAVE_DIR: ''
+MODEL:
+  NAME: LineVul
+  BACKBONE: ''
+  PARAMS:
+    encoder: ''
+    config: ''
+    tokenizer: roberta
+    args:
+      config_name: ''
+      model_name_or_path: microsoft/graphcodebert-base
+      num_classes: 2
+      block_size: 400
+      use_word_level_tokenizer: false
+      do_lower_case: false
+      cache_dir: ''
+DATASET:
+  NAME: LineVul
+  ROOT: ''
+  PARAMS:
+    tokenizer: roberta
+    args:
+      train_data_file: ''
+      eval_data_file: ''
+      test_data_file: ''
+      block_size: 400
+      training_percent: 1.0
+      use_word_level_tokenizer: false
+      neg_source: all
+  PREPROCESS:
+    ENABLE: false
+    COMPOSE: []
+TRAIN:
+  INPUT_SIZE: 128
+  BATCH_SIZE: 32
+  EPOCHS: 5
+  EVAL_INTERVAL: 1
+  AMP: true
+  AMP_DTYPE: bf16
+  DDP: false
+  NUM_WORKERS: 4
+EVAL:
+  INPUT_SIZE: 128
+  MODEL_PATH: ''
+  BATCH_SIZE: 128
+  TEST_AT_BEST: true
+  AMP: true
+  MSF:
+    ENABLE: false
+LOSS:
+  NAME: WeightedCrossEntropy
+  CLS_WEIGHTS: false
+OPTIMIZER:
+  NAME: adamw
+  LR: 2.0e-05
+  WEIGHT_DECAY: 0.01
+SCHEDULER:
+  NAME: warmuppolylr
+  POWER: 0.9
+  WARMUP: 1
+  WARMUP_RATIO: 0.1
+  STEP_SIZE: 2
+  GAMMA: 0.8
+SEED: 3407
+DETERMINISTIC: true

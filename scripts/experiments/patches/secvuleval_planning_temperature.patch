@@ -1,0 +1,5 @@
+--- a/agents/planning_agent.py
++++ b/agents/planning_agent.py
+@@ -107,1 +107,1 @@
+-            return get_remote_llm_result(self.model, messages, save_path="plan_agent_raw.jsonl")
++            return get_remote_llm_result(self.model, messages, self.temperature, save_path="plan_agent_raw.jsonl")
